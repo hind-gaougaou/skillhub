@@ -21,12 +21,21 @@ services:
       - mysql
 
   php:
-    image: php:8.4-apache
+    build: .
     container_name: skillhub_php
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: root
+      DB_PASS: ${MYSQL_ROOT_PASSWORD}
     ports:
       - "127.0.0.1:${PHP_PORT}:80"
     volumes:
       - ./src:/var/www/html
+    depends_on:
+      - mysql
 
 volumes:
   mysql_data:
+  

@@ -91,7 +91,7 @@ $formations = $stmt->fetchAll()
                     <div class="flex flex-1 flex-col p-5">
                         <h2 class="font-bold text-lg"><?= htmlspecialchars((string) $info['titre'], ENT_QUOTES, 'UTF-8') ?></h2>
 
-                        
+
                         <p class="mb-4 line-clamp-2 text-sm text-slate-400">
                             <?= htmlspecialchars((string) $info['description'], ENT_QUOTES, 'UTF-8') ?>
                         </p>
@@ -102,16 +102,35 @@ $formations = $stmt->fetchAll()
                             <div>📅 <?= htmlspecialchars((string) $info['date_debut'], ENT_QUOTES, 'UTF-8') ?></div>
                             <div>🎟 <?= (int) $info['places'] ?>places</div>
                         </div>
-                        <div class="mt-auto flex items-center justify-between gap-3">
-                            <div class="text-xl font-extrabold text-emerald-400">
-                                <?= number_format((float) $info['prix_dh'], 2, '.', ' ') ?>
-                                <span class="text-xs font-semibold text-slate-400">DH</span>
+                        <div class="mt-auto space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="shrink-0 whitespace-nowrap text-xl font-extrabold text-emerald-400">
+                                    <?= number_format((float) $info['prix_dh'], 2, '.', ' ') ?>
+                                    <span class="text-xs font-semibold text-slate-400">DH</span>
+                                </div>
+                                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
+                                    <?= htmlspecialchars((string) $info['statut'], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
                             </div>
-                            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300">
-                                <?= htmlspecialchars((string) $info['statut'], ENT_QUOTES, 'UTF-8') ?>
-                            </span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <a href="detail.php?id=<?= (int) $info['id'] ?>"
+                                    class="rounded-lg bg-slate-800 px-3 py-2 text-center text-xs font-semibold text-slate-100 transition hover:bg-slate-700">
+                                    Détails
+                                </a>
 
+                                <a href="edit.php?id=<?= (int) $info['id'] ?>"
+                                    class="rounded-lg bg-amber-600 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-amber-500">
+                                    Modifier
+                                </a>
 
+                                <form action="delete.php" method="POST" onsubmit="return confirm('Supprimer cette formation ?');">
+                                    <input type="hidden" name="id" value="<?= (int) $info['id'] ?>">
+                                    <button type="submit"
+                                        class="w-full rounded-lg bg-rose-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-rose-500">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </div>
 
                         </div>
                     </div>
